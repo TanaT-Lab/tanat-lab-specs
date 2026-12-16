@@ -19,4 +19,6 @@ Index and global status of this sub-repo's tasks. Each task is one file:
 ## Transient exchange
 
 Intermediate exchange between orchestrator and coders goes in
-`tasks/.exchange/` (git-ignored). Only `README.md` and `TASK-*.md` are versioned.
+`tasks/.exchange/` (git-ignored). The `TASK-*.md` files are git-ignored too:
+only this board is versioned, and what a task teaches (decisions, findings)
+goes into `../main.md`.
