@@ -11,12 +11,16 @@ tanat-utils  <--  tanat (TanaT)  <--  tanat-demo
   mixins           core library        consumes the PyPI release
                        ?
               tanat-embs, tanat-synthea   (relations to be documented)
+
+  tanat (PyPI)  <--  tanat-r   (R package, through reticulate)
 ```
 
 - `tanat` depends on `tanat-utils` (`tanat-utils>=0.1.0` in `pyproject.toml`).
 - `tanat-demo` depends on the **published** `tanat` (PyPI, pinned version), not
   on the source tree.
 - `tanat-embs` and `tanat-synthea`: dependencies not documented yet.
+- `tanat-r` (exploration) wraps the **published** `tanat` (PyPI, minimum
+  version) from R through `reticulate`; it uses only TanaT's public API.
 
 ## Decisions
 
