@@ -1,7 +1,7 @@
-# TanaT — Test Strategy
+# TanaT: test strategy
 
 ## Philosophy
-- **Fixture reuse**: pools are built once per session and shared — never rebuilt per test.
+- **Fixture reuse**: pools are built once per session and shared, never rebuilt per test.
 - **Parametrize over pool types**: sequence tests run against all three types via
   class-level `@pytest.mark.parametrize("pool_type", ["interval", "event", "state"])` combined
   with the `pools_dict` session fixture. Trajectory tests use the `traj_pool` parametrized fixture
@@ -30,7 +30,7 @@ def test_sequence_data_output(snapshot, interval_pool):
 
 ## Parametrize Convention
 
-Sequence tests — class-level parametrize over `pool_type` combined with the `pools_dict` fixture:
+Sequence tests : class-level parametrize over `pool_type` combined with the `pools_dict` fixture:
 
 ```python
 @pytest.mark.parametrize("pool_type", ["interval", "event", "state"])
@@ -40,7 +40,7 @@ class TestSomething:
         ...
 ```
 
-Trajectory tests — `traj_pool` fixture, already parametrized over both temporal variants:
+Trajectory tests : `traj_pool` fixture, already parametrized over both temporal variants:
 
 ```python
 class TestTrajectoryPool:
@@ -57,5 +57,5 @@ or incompatibility checks between `datetime` and `timestep` pools) are **not** p
 
 - **pytest** only; class grouping only when `parametrize` benefits from shared setup.
 - One class per object level in a file: `TestSequencePool` and `TestSequence` coexist in `test_sequence.py`.
-- Tests cover the *composed workflow*, not internals \u2014 no `_private` attribute access.
+- Tests cover the *composed workflow*, not internals: no `_private` attribute access.
 - Markers declared in `pyproject.toml` under `[tool.pytest.ini_options]`.
