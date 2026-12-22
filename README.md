@@ -18,7 +18,7 @@ Specs live **outside the code repositories** and hold only the *what* and *why*
 | `subrepos/<name>/README.md` | Task board of one sub-repo (`| id | kind | title | state |`). |
 | `subrepos/<name>/N-M-<slug>.md` | One task spec (`N` the issue, `M` the task), written by `agents-kit new`. |
 | `subrepos/_example_subrepo/` | Template for a new sub-repo. |
-| `archive/` | Old `TASK-<NNN>` boards and task files, read-only (see `archive/README.md`). |
+| `subrepos/tanat-demo/archive/` | The old `TASK-<NNN>` board and task files of tanat-demo, read-only. |
 
 Sub-repos: `tanat`, `tanat-utils`, `tanat-embs`, `tanat-synthea`, `tanat-demo`,
 `tanat-graphs`.
@@ -55,5 +55,5 @@ Tasks run with `agents-kit`
 - **Versioned**: `main.md`, `architecture.md`, `conventions.md`,
   `subrepos/*/main.md`, the boards `subrepos/*/README.md`, the task specs
   `subrepos/*/N-M-*.md`, sub-repo specific rules (e.g.
-  `subrepos/tanat/constitution.md`), and `archive/`.
+  `subrepos/tanat/constitution.md`), and `subrepos/tanat-demo/archive/`.
 - **Ignored** (`.gitignore`): `.exchange/`, `logs/`, transient agent state.

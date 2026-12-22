@@ -9,7 +9,7 @@
   written by `agents-kit new`.
 - Branches and commits: made by `agents-kit` (`start`, `commit`, `ship`):
   conventional style (`feat:`, `fix:`, `docs:`, `chore:`) with agent trailers.
-- Old `TASK-<NNN>-<slug>.md` files: read-only, in `archive/`.
+- Old `TASK-<NNN>-<slug>.md` files: read-only, in `subrepos/tanat-demo/archive/`.
 
 ## Process
 

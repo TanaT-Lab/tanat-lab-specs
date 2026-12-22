@@ -137,5 +137,5 @@ reported as TanaT#25 and #24.
 ## Referenced specs
 
 - `README.md` - task board (agents-kit specs `N-M-<slug>.md` in this folder)
-- `../../archive/tanat-demo/tasks/` - old task board and `TASK-015..029` files (TASK-001..014 board rows only)
+- `archive/` - old task board (TASK-001..029) and `TASK-015..029` files, read-only
 - `../../main.md` - global spec
