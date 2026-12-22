@@ -5,9 +5,11 @@
 
 ## Naming
 
-- Task files: `TASK-<NNN>-<slug>.md` (zero-padded, hyphenated slug).
-- Branches: `feature/<slug>`, `fix/<slug>`, `task/<NNN>-<slug>`.
-- Commits: conventional style (`feat:`, `fix:`, `docs:`, `chore:`).
+- Task specs: `N-M-<slug>.md` (`N` the forge issue, `M` the task under it),
+  written by `agents-kit new`.
+- Branches and commits: made by `agents-kit` (`start`, `commit`, `ship`):
+  conventional style (`feat:`, `fix:`, `docs:`, `chore:`) with agent trailers.
+- Old `TASK-<NNN>-<slug>.md` files: read-only, in `archive/`.
 
 ## Process
 

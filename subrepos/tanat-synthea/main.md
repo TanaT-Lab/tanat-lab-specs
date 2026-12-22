@@ -37,5 +37,5 @@ To be defined.
 
 ## Referenced specs
 
-- `tasks/README.md` - task board
+- `README.md` - task board (agents-kit specs `N-M-<slug>.md` in this folder)
 - `../../main.md` - global spec

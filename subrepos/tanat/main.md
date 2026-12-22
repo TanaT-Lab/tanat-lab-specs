@@ -53,7 +53,7 @@ flexible and explicit code syntax.
 - `testing.md` - test strategy (pytest + syrupy)
 - `feature-template.md` + `features/` - feature specs (`features/<name>/spec.md`, `tasks.md`)
 - `minify_specs.py` - builds `features/<name>/context.min.md` (run from this folder)
-- `tasks/README.md` - task board (lab-wide `TASK-*.md` workflow)
+- `README.md` - task board (agents-kit specs `N-M-<slug>.md` in this folder)
 
 > Two task workflows coexist for now: the historical `features/` workflow and
-> the lab-wide `tasks/TASK-*.md` workflow. To be reconciled.
+> the lab-wide agents-kit workflow (ADR-002). To be reconciled.

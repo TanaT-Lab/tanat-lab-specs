@@ -5,10 +5,6 @@
 # contribute to the durable picture of the project (main + task boards).
 # =====================================================================
 
-# Task files are working contracts, not versioned (the board is).
-subrepos/*/tasks/TASK-*.md
-!subrepos/_example_subrepo/tasks/TASK-000-template.md
-
 # Intermediate exchange between orchestrator and atomic coders.
 # These are transient working files.
 # (any .exchange/ anywhere, incl. subrepos/*/tasks/.exchange/)

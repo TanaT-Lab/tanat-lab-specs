@@ -36,7 +36,8 @@ specialized focus on patient care pathways.
 
 ## Sub-repos
 
-Each sub-repo has its own spec (`main.md` + `tasks/`) under `subrepos/<name>/`.
+Each sub-repo has its own spec (`main.md` + task board `README.md` + task specs
+`N-M-<slug>.md`) under `subrepos/<name>/`.
 Code lives in sibling repos next to this specs repo (`TanaT-Lab/<repo>`).
 
 | Sub-repo | Code repo | Role in ecosystem | Spec |
