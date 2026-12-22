@@ -4,7 +4,7 @@ status: active           # draft | active | completed | archived
 version: 0.1.0
 owner: TanaT-Lab
 created: 2026-10-26
-updated: 2026-10-26
+updated: 2026-12-16
 tags: [trajectory-analysis, longitudinal-data, deep-learning, care-pathways]
 ---
 
@@ -46,6 +46,7 @@ Code lives in sibling repos next to this specs repo (`TanaT-Lab/<repo>`).
 | `tanat-embs` | [TanaT-Lab/tanat-embs](https://github.com/TanaT-Lab/tanat-embs) | WIP: experiments and implementation of embeddings facilities | `subrepos/tanat-embs/main.md` |
 | `tanat-synthea` | [TanaT-Lab/tanat-synthea](https://github.com/TanaT-Lab/tanat-synthea) | Synthetic patient journey datasets for longitudinal analysis | `subrepos/tanat-synthea/main.md` |
 | `tanat-demo` | [TanaT-Lab/tanat-demo](https://github.com/TanaT-Lab/tanat-demo) | Narrated interactive demos of TanaT (conference showcase) | `subrepos/tanat-demo/main.md` |
+| `tanat-graphs` | [TanaT-Lab/tanat-graphs](https://github.com/TanaT-Lab/tanat-graphs) | Pools to property graphs with Allen relations; exports (Neo4j Cypher, more planned) for ML and reasoning | `subrepos/tanat-graphs/main.md` |
 
 `subrepos/_example_subrepo/` is the template for adding a new sub-repo.
 
@@ -56,5 +57,6 @@ Code lives in sibling repos next to this specs repo (`TanaT-Lab/<repo>`).
 - `subrepos/tanat-embs/main.md` - embeddings
 - `subrepos/tanat-synthea/main.md` - synthetic datasets
 - `subrepos/tanat-demo/main.md` - demos
+- `subrepos/tanat-graphs/main.md` - pools as graphs (Allen relations)
 - `architecture.md` - how the sub-repos depend on each other
 - `conventions.md` - lab-wide conventions

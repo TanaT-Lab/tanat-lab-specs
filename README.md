@@ -18,7 +18,8 @@ Specs live **outside the code repositories** and hold only the *what* and *why*
 | `subrepos/<name>/tasks/` | Task board (`README.md`) + `TASK-*.md` of one sub-repo. |
 | `subrepos/_example_subrepo/` | Template for a new sub-repo and for a task (`TASK-000-template.md`). |
 
-Sub-repos: `tanat`, `tanat-utils`, `tanat-embs`, `tanat-synthea`, `tanat-demo`.
+Sub-repos: `tanat`, `tanat-utils`, `tanat-embs`, `tanat-synthea`, `tanat-demo`,
+`tanat-graphs`.
 
 ## Expected local layout
 
