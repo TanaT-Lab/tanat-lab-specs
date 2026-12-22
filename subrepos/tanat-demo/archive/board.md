@@ -44,6 +44,8 @@ kept locally and **not versioned**; durable findings go in `../main.md`.
 | TASK-026 | swotted-patterns: `SCRIPT.md` narration (orchestrator + human) | done (496 words, plain-language pass; human delegated validation) | 025 |
 | TASK-027 | swotted-patterns: `config.js` staging, audio, screenshot review, PR | done (PR #9 merged, main @ ad73a4a; audio 3 min 17, live) | 025, 026 |
 | TASK-023 | Final screen: notebook (left) + clickable workflow SVG, key messages, CTA (right) | done (PR #7 merged) | 021 |
+| TASK-028 | Start button flashes before ready: styles.css overrides the critical CSS (TASK-020 follow-up) + first-frame test | done (PR #10 merged, main @ 63acd01) | 020 |
+| TASK-029 | Final screen in two beats synced to the outro audio (recap, then CTA + QR; notebook behind "Full code") - option C chosen by the human | done (PR #11 merged, main @ e8b593e; Sonnet + orchestrator chip-alignment fix) | 023 |
 
 Waves: 1 = 001-004 / 2 = 005-007 / 3 = 008-009 / 4 = 010-011 / 5 = 012-014 /
 6 = 015-018 (2026-11 talk feedback: explain MIMIC, before/after alignment, framing).
@@ -51,6 +53,7 @@ Waves: 1 = 001-004 / 2 = 005-007 / 3 = 008-009 / 4 = 010-011 / 5 = 012-014 /
 reading-line framing, readable final screen); sequential, all touch `core/player.js`.
 8 = 024-027 (2026-11-12/13: second demo, TanaT as a bridge to learning tools, from the TanaT SWoTTeD
 tutorial; spike first, demo tasks written from its report).
+9 = 028-029 (2026-11-13: start-button flash root cause; final screen redesign).
 Task specs are written when their wave starts, so their contracts include the
 actual outputs of the previous tasks. Waves 1-3 are done; the site is live at
 https://tanat-lab.github.io/tanat-demo/ (deployed by CI from `main`).

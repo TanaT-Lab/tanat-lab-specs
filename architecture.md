@@ -36,3 +36,18 @@ tanat-utils  <--  tanat (TanaT)  <--  tanat-demo
   `specs-template`; TanaT-specific specs move to `subrepos/tanat/`.
 - **Consequences:** each sub-repo gets `subrepos/<name>/main.md` + `tasks/`;
   rules specific to one sub-repo stay in its folder.
+
+### ADR-002: Tasks follow agents-kit
+
+- **Status:** accepted
+- **Date:** 2026-12-22
+- **Context:** the `TASK-<NNN>` workflow (board in `tasks/README.md`, task
+  files not versioned) is replaced by `agents-kit`, which numbers tasks under a
+  forge issue and opens one specs PR per issue.
+- **Decision:** each code repo's `.agents-kit.yaml` points `specs:` at its
+  folder `subrepos/<name>`; task specs are `N-M-<slug>.md` in that folder, the
+  board is its `README.md`. The old tanat-demo board and its remaining
+  `TASK-*.md` files move to `subrepos/tanat-demo/archive/`, read-only; the
+  other old boards were empty and are removed (git history keeps them).
+- **Consequences:** ADR-001's `tasks/` folder per sub-repo is gone; task specs
+  are versioned (they go through a specs PR).

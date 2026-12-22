@@ -228,7 +228,7 @@ yet (version falls back to `0.0.0`).
 - `graph_model.md` - graph schema and `build_graph` contract
 - `allen.md` - Allen algebra with points, composition, lossless reduction
 - `cypher_export.md` - `to_cypher` contract (Neo4j 5)
-- `tasks/README.md` - task board
+- `README.md` - task board (agents-kit specs `N-M-<slug>.md` in this folder)
 
 ## Referenced specs
 

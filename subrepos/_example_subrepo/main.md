@@ -36,9 +36,11 @@ data, dependencies).
 ## Code location
 
 The code for this sub-repo lives in a **sibling repo** next to this specs
-repo (e.g. `<project>/<name>-code`). Tasks in `tasks/` target that repo.
+repo (e.g. `<project>/<name>-code`); its `.agents-kit.yaml` has
+`specs: ../tanat-lab-specs/subrepos/<name>`. Task specs in this folder target that repo.
 
 ## Referenced specs
 
-- `tasks/TASK-001-<slug>.md` - one-line description
+- `README.md` - task board
+- `N-M-<slug>.md` - one task spec (`agents-kit new task <slug> --issue N`)
 - `../main.md` - the global (ecosystem) spec

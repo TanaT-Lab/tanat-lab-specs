@@ -24,6 +24,8 @@ an audio narration. Static site, two demos, adding one = a folder.
 
 ## Current state (2026-11-13)
 
+Final screen redesigned in two beats (TASK-029, PR #11 merged, main @ e8b593e); Start-button flash fixed (TASK-028, PR #10).
+
 Two demos, live. **mimic-clustering** (MIMIC-IV hospital admissions), **4 min 00** of
 narration (~4 min 20 wall-clock) in 6 steps: load a CSV into a pool, bar plot,
 keep the 64 patients with an emergency admission, align on the first emergency
@@ -65,8 +67,8 @@ Adding a demo = a folder with `pipeline.py`, `demo.json`, `config.js`,
 | Alignment before/after | Step 4 draws the cohort in calendar time (TanaT default timeline), then `set_t0`, then the aligned timeline; the two figures side by side (`columns` staging field), `figsize(6, 4.5)` each. | MIMIC shifts dates per patient (2110-2210): calendar time looks scattered, which is exactly why alignment is needed. Default 10x5 figures were unreadable at half width. |
 | Framing | One scroll owner (`scrollToY`, one rAF easing loop): step header at the top of the visible area at step start; the typed line kept on a reading line at 55% of the visible height (page only moves down within a block); each output framed fully once decoded; never center something taller than the screen; a manual scroll suspends auto-follow until the next block. Figures capped at 60vh. Columns stack below 1200 px. | Bad framing depending on screen/zoom, then code typed glued to the bottom edge (talk feedback, 2026-11-12: competing `scrollIntoView` calls). `test_player_framing.py` checks 1920x1080, 1280x720, 1024x576 in real time. |
 | Controls | In the fixed header on desktop (top-right corner in the intro, icon-only sticky footer on mobile), SVG icons, 3 px narration progress bar, keys Space / arrows / PageUp-PageDown / `r`. | They used to float over the code being typed; emoji render as boxes without an emoji font; a presentation clicker sends PageUp/PageDown. |
-| Start | Shown once the intro audio and every figure are loaded, after at least 0.8 s of logo, at most 8 s. | A fixed 1.5 s timer could start the intro with no sound. |
-| Final screen | `core/final-view.js`: notebook of every shown block on the left; on the right a clickable workflow of the stations (`api` staging field), last figure, `outro.takeaways` (`{lines}` computed from outputs.json), `pip install tanat` + links. | The 3x2 grid of miniatures was unreadable on a projector. |
+| Start | Shown once the intro audio and every figure are loaded, after at least 0.8 s of logo, at most 8 s. Hidden by `styles.css` itself (`display: none`), revealed only by the script. | A fixed 1.5 s timer could start the intro with no sound. The critical inline CSS alone was overridden by `styles.css` (same specificity, loaded later): the buttons flashed for 0.1-0.9 s before the config loaded (TASK-028, `test_buttons_never_visible_before_ready` samples every frame). |
+| Final screen | `core/final-view.js`: two beats on the outro audio clock. Beat 1 = first takeaway as headline + steps ribbon lighting up; beat 2 at `sections.end.offsets[1]` (manifest) = steps folded to a strip, `pip install tanat`, docs URL, QR (`assets/qr-docs.svg`), takeaways; stays up for questions. Stage designed at 1920x1008, scaled as one block; sidebar hidden; notebook behind "Full code". Wall-clock fallback if audio is blocked. | TASK-023's notebook + 6 equal zones were unreadable on a projector (2026-11-13). Human chose option C among 3 mockups: one subject at a time, synced to the narration; the last screen is the one shown during Q&A. Figures as hero rejected: final figures (6a, 6d) are unreadable at 720p. Keep `api` short (ribbon fits one row up to ~`HierarchicalClusterer`). Seeking audio in tests needs a Range-capable server (`test_player_final.py`). |
 | Palette | `ADMISSION_COLORS` runs but is not shown. | Saves screen time. |
 | Hosting | GitHub Actions + Pages. | Repos moved to the TanaT-Lab GitHub org. |
 | Workflow | Task files not versioned (board is); one PR per task branch on GitHub, merged by the human (since 2026-11-10, TASK-015). | CI (incl. headless browser tests) runs on the PR in a clean environment; the human keeps the last word on `main`, which deploys the site. |
@@ -77,14 +79,14 @@ Adding a demo = a folder with `pipeline.py`, `demo.json`, `config.js`,
   `add_static()` LEFT JOINs without `maintain_order="left"` then writes by
   position: with polars 2, cluster labels land on the wrong patients (26/64
   right). Pinned `polars<2`; `tests/test_pipeline_labels.py` fails if it comes
-  back. Issue drafted for `TanaT-Lab/TanaT`, not posted yet.
+  back. Reported: TanaT-Lab/TanaT#15.
 - **Legend order** differs between figures and between runs (TanaT orders
   legend entries non-deterministically); visible on the step 4 side by side.
-  To report upstream with the verbosity issue.
+  Reported: TanaT-Lab/TanaT#26 (timeline iterates over `unique()` labels).
 - **Flaky CI on `import tanat`.** `tanat_utils.check_version` queries PyPI
   (timeout 0.5 s) at import and catches `URLError` but not `TimeoutError` on a
-  slow read: test collection crashes (PR #4, 2026-11-12; rerun passed). To
-  report upstream with the other TanaT issues; rerun the job meanwhile.
+  slow read: test collection crashes (PR #4, 2026-11-12; rerun passed).
+  Reported: TanaT-Lab/tanat-utils#1; rerun the job meanwhile.
 - **Fixed test ports** (8721-8726): two pytest runs at once (parallel coders,
   other sessions) collide with "Address already in use". The real-time
   framing test (~6 min) is load-sensitive. Whole suite ~12-19 min.
@@ -93,8 +95,9 @@ Adding a demo = a folder with `pipeline.py`, `demo.json`, `config.js`,
 
 ## Next (backlog, by priority)
 
-1. Post the TanaT issues (static-feature join, output verbosity, legend
-   order).
+1. Follow the upstream issues (posted 2026-11-13): TanaT#15 static join,
+   #16 verbosity, #24 `to_tensor` OHE overlap, #25 SWoTTeD tutorial, #26
+   timeline order; tanat-utils#1 import timeout.
 2. Faster player tests: free ports (port 0), fast typing in tests with checks
    at block ends, so the suite runs in a few minutes and in parallel.
 3. Split `core/player.js` (~1100 lines) into ES modules with an explicit state
@@ -103,7 +106,7 @@ Adding a demo = a folder with `pipeline.py`, `demo.json`, `config.js`,
    progress boxes in 1b and 5b.
 5. Option: split `core/styles.css`.
 6. ~~A second demo~~: done, swotted-patterns live (PR #9). Follow-ups: widen
-   `6d` for 1280x720; report the SWoTTeD tutorial defects upstream (item 1).
+   `6d` for 1280x720.
 7. Small: tests on port 0; `generate_all.py` clears stale figures.
 
 ## Second demo: swotted-patterns (live 2026-11-13, PR #9)
@@ -123,8 +126,8 @@ trajectories to tensors" / "To PyTorch with SWoTTeD, and back to TanaT".
 | Deps | `requirements-swotted.txt` (CPU torch index) + `pip install --no-deps swotted==1.0.3`. | SWoTTeD's declared deps pull CUDA torch: 6.3 GB vs 1.8 GB. Adds ~0.9 GB and ~45 s per CI run. |
 
 Known issues: `6d.png` not byte-identical between runs (TanaT draw order of
-same-day events); 6d small at 1280x720 (60vh cap); the tutorial defects above
-are to report upstream with the other TanaT issues.
+same-day events, TanaT#26); 6d small at 1280x720 (60vh cap). Tutorial defects
+reported as TanaT#25 and #24.
 
 ## Interfaces with other sub-repos
 
@@ -133,5 +136,6 @@ are to report upstream with the other TanaT issues.
 
 ## Referenced specs
 
-- `tasks/README.md` - task board (history of the 2026-10 refactor: TASK-001..014)
+- `README.md` - task board (agents-kit specs `N-M-<slug>.md` in this folder)
+- `archive/` - old task board (TASK-001..029) and `TASK-015..029` files, read-only
 - `../../main.md` - global spec
