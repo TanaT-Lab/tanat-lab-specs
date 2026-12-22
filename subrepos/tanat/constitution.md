@@ -1,7 +1,7 @@
 # TanaT Constitution
 
 ## Core Philosophy
-- **Domain:** Temporal Analysis of Trajectories with  a primary focus on patient care pathways.
+- **Domain:** Temporal Analysis of Trajectories with a primary focus on patient care pathways.
 - **Rigor:** Strict Python typing (`typing` module) and Docstrings (Google format).
 - **Docstrings:** Must be clear and concise in english (same for comments).
 - **Extensibility:** Use existing architectural patterns to ensure modularity.
@@ -24,12 +24,6 @@ When designing new components, check `tanat-utils` and prioritize these Mixins:
 - **`Cachable`**: For heavy computations that should be persisted.
 - **`CachableSettings`**: To synchronize/invalidate cache based on settings.
 - **`Registrable`**: To manage class registries from a base class.
-
-## Execution Workflow: "Signatures First"
-1. **Planning:** Create `tasks.md` in the feature directory.
-2. **Skeleton (Hold Point):** Create ONLY signatures, types, and docstrings (`pass`).
-3. **Validation:** Agent MUST stop and ask: "Does the interface meet your requirements?"
-4. **Implementation:** Write logic only after interface approval.
 
 ## Store Architecture (Mandatory)
 
@@ -80,6 +74,6 @@ Each store is a directory on disk with a fixed structure:
 - **Virtual context cleanup:** Use `weakref.finalize(self, ClassName._finalize_cleanup, self._gc_state)` instead of `__del__`. The finalizer must be registered at the **very end** of `__init__` to avoid running on a half-constructed object.
 - **`_gc_state`:** A `list` of `[store, virtual_id]` passed to the finalizer by reference, so updates to `_virtual_id` are reflected automatically.
 
-## Testing Strategy (Functional Focus)
-- **Framework:** Use `pytest` and `syrupy` for snapshot testing.
-- **Logic:** Functional/E2E tests only (mimic real-world usage).
+
+## Testing
+See `testing.md`.

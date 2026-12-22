@@ -5,7 +5,7 @@ status: active           # draft | active | completed | archived
 version: 0.1.0
 owner: TanaT-Lab
 created: 2026-10-26
-updated: 2026-10-26
+updated: 2026-12-22
 tags: [core, library, python]
 ---
 
@@ -46,14 +46,15 @@ flexible and explicit code syntax.
 
 `TanaT-Lab/TanaT` (local sibling: `../TanaT`).
 
+## Dev commands
+
+```bash
+bash scripts/test.sh    # venv + pytest (same as CI)
+```
+
 ## Specs in this folder
 
-- `constitution.md` - mandatory rules: data model, store architecture, style, workflow
-- `review.md` - code review specification
+- `constitution.md` - mandatory rules: data model, store architecture, style
+- `review.md` - code review criteria
 - `testing.md` - test strategy (pytest + syrupy)
-- `feature-template.md` + `features/` - feature specs (`features/<name>/spec.md`, `tasks.md`)
-- `minify_specs.py` - builds `features/<name>/context.min.md` (run from this folder)
 - `README.md` - task board (agents-kit specs `N-M-<slug>.md` in this folder)
-
-> Two task workflows coexist for now: the historical `features/` workflow and
-> the lab-wide agents-kit workflow (ADR-002). To be reconciled.

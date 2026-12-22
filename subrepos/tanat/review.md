@@ -16,7 +16,7 @@
 - **Reuse:** Leverage existing architectural patterns and mixins (e.g., `Cachable`, `Registrable`, and utilities from `tanat-utils`).
 
 ### Documentation & Developer Experience (DX)
-- **User Doc vs. Dev Doc:** Clear separation is required. 
+- **User Doc vs. Dev Doc:** Clear separation is required.
   - *User Doc:* Explain how to use it (always include `Examples::` blocks for non-obvious public methods).
   - *Dev Doc:* Explain how it works internally.
 - **Standardization:** Use Google style docstrings. The first line must be a concise one-liner.
@@ -35,12 +35,3 @@
 - **Builders:** 
   - `features` inputs must gracefully handle single strings by auto-converting them to lists.
   - Generative or temporal methods (e.g., `temporal_columns()`) must return ordered collections (`list[str]`), not sets.
-
-## 4. Required Review Output Format
-
-Every code review response must strictly follow this format:
-
-- **Status:** [✅ PASS / Approved] | [⚠️ Changes Required] | [❌ FAIL / Rejected]
-- **Missing Specs / Adherence:** List anything that deviates from or misses the original specifications.
-- **Code Cleanliness:** Provide suggestions to simplify the code, remove "clever" code, or improve readability.
-- **Doc & Test Check:** Note any missing user/dev docs, bloated/noisy comments, and missing test edge cases.
