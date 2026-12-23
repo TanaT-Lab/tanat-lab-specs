@@ -5,3 +5,4 @@
 | 58-1 | task | changelog v prefix | open |
 | 34-2 | task | port docs gallery fix | open |
 | 34-3 | task | changelog 0 10 5 | open |
+| 63-1 | task | faster test suite | open |
