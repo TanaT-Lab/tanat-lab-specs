@@ -164,16 +164,24 @@ polars 2 `TestT0PropagationPersist` report.
 
 ### Outcome
 
-<what was actually done>
+(Filled in by the lead-dev from the implementer's and reviewer's reports, 2026-12-23.)
+`left_join()` added in `src/tanat/core/join.py` and used at every left join in
+`src/tanat/` (the 5 joins of #31 included, their hand-written `maintain_order`
+removed). `tests/test_left_join.py`: lazy and eager order tests, keyword tests,
+AST guard. Shipped in PR #62 (commit b338c27), reviewer verdict: approve.
+Polars 1: CI green on the full suite. Polars 2.2.0 (local venv):
+`TestT0PropagationPersist` 6/6 pass (6/6 fail before). Full suite under polars
+2.2.0 on main 99e6f24: 85 failed, 4572 passed, all `std` on `Duration` (see 56-2).
 
 ### Artifacts produced
 
-- <path to produced artifacts>
+- `src/tanat/core/join.py`, `tests/test_left_join.py`, rewritten call sites in `src/tanat/`
 
 ### Opinion / concerns
 
-<honest senior-coder assessment, if any>
+Two chained call sites use `.pipe(left_join, ...)` (reviewer: fine, plain call
+reads better). The order test was not checked to fail without `maintain_order`.
 
 ### CLARIFICATION NEEDED
 
-<only if blocked: the precise question that must be answered>
+None.
