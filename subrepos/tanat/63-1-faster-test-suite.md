@@ -27,6 +27,7 @@ Cut the test suite's run time by (a) running the Numba-vs-Python consistency tes
 - Every other test using `entity_metric` (snapshots, matrix vs pair consistency, compute_matrix...) must keep running for all three metrics: they are the only coverage of the 0.10.4 L2 / Combined features.
 - syrupy does not support updating snapshots under xdist: `scripts/test.sh --update` must stay sequential.
 - `python3-venv` is missing on this machine, so `scripts/test.sh` cannot create its venv here: build an equivalent env with `uv venv .venv && uv pip install -e ".[test]"` (with `SETUPTOOLS_SCM_PRETEND_VERSION=0.10.5` if the version cannot be computed) and run pytest from it; keep `.venv/` out of git (`.git/info/exclude`).
+- PR #62 (`left_join()` utility, #56) was merged into main and ships in 0.10.5: it gets a CHANGELOG line in this task.
 - Out of scope: anything under `src/`, other test files, `.github/`. Another session works on #56 in `src/`.
 
 ## Input contract
@@ -68,7 +69,7 @@ checks:
 - WHEN `pyproject.toml` is read THEN `pytest-xdist` is in the `test` extra.
 - WHEN `bash scripts/test.sh` runs THEN pytest runs with `-n auto` (coverage options kept); WHEN `bash scripts/test.sh --update` runs THEN it stays sequential (no `-n`).
 - WHEN the full suite runs with `-n auto` THEN 0 failed, 0 errors, snapshots all passed and none unused; the passed count equals the previous 4775 (main at the start of the task, re-check it) minus the number of removed `*_numba_vs_python*` cases, and the skipped count is unchanged.
-- WHEN `CHANGELOG.md` is read THEN the `## [v0.10.5]` entry has one more line under a `### Changed` section placed after `### Fixed`: `- Tests: faster suite (parallel run, no Numba consistency tests for metrics without a Numba path)`. Nothing else in the CHANGELOG changes.
+- WHEN `CHANGELOG.md` is read THEN the `## [v0.10.5]` entry has two more lines: under `### Fixed`, after the existing bullets, `- Every left join keeps the left row order explicitly (#56)` (PR #62, already merged, ships in 0.10.5); and a new `### Changed` section placed after `### Fixed` with `- Tests: faster suite (parallel run, no Numba consistency tests for metrics without a Numba path)`. Nothing else in the CHANGELOG changes.
 
 ### Artifacts
 
