@@ -7,3 +7,4 @@
 | 34-3 | task | changelog 0 10 5 | open |
 | 63-1 | task | faster test suite | open |
 | 63-2 | task | conftest top level import | open |
+| 35-1 | task | require polars 2 | open |
