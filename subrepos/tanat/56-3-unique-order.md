@@ -1,0 +1,141 @@
+---
+id: 56-3
+kind: task
+title: unique order
+repo: TanaT            # the code repo this task targets
+issue: 56          # the forge issue N this task is numbered under (N-1, N-2…)
+assignee: implementer
+mr: 56-unique-order                # the concept this task ships into
+depends_on: [56-2] # shipped into the concept first, or [] when none
+model: claude-native / claude-haiku-5-5 (fallback opencode-native / deepseek-v4-flash-0731)
+created: 2026-12-23
+updated: 2026-12-23
+---
+
+# 56-3: unique order
+
+> One task = one goal. This file is the **exchange contract** between the
+> lead-dev (writer) and the implementer (reader/executor). Do not mix
+> several goals in one task. The `mr` is the concept this task ships into:
+> one MR tells one story, readable in one sitting. `depends_on` lists the
+> tasks that must already be shipped into that concept.
+>
+> A task's state is `agents-kit status`, never a field here: a dropped task
+> gets a `dropped: <YYYY-MM-DD> <reason>` line. Dates are YYYY-MM-DD; `model`
+> comes from the crew config.
+
+## Goal
+
+Every `.unique()` in `src/tanat` states its order (kept, sorted, or
+explicitly irrelevant), so no result depends on polars' unspecified order, and
+a test rule enforces it.
+
+## Context
+
+- Issue #56, point **(d)**, and issue #26 (`timeline()`: legend and draw
+  order change between runs, `visualization/sequence/type/timeline/builder.py`
+  `_render_intervals` / `_render_events`, `data["__LABEL__"].unique().to_list()`).
+- Polars `unique()` never guaranteed order (default `maintain_order=False`),
+  under polars 1 either; polars 2's parallel engine makes reordering more
+  likely. It does not fail tests today: it makes outputs non-deterministic.
+- About 25 `.unique(` calls in `src/` (`grep -rn "\.unique(" src/`): many are
+  already sorted right after (`.unique().sort(...)`, `sorted(... .unique() ...)`)
+  or only feed a set / membership / a dict; the others need a decision.
+- Depends on 56-2: it creates `tests/test_polars_rules.py` (one file, one
+  rule per polars pitfall, a shared `src/` walker). This task adds one rule
+  there. 56-2 ships in its own MR: start this task after PR of
+  `56-duration-safe-std` is merged into main.
+- Cost: `maintain_order=True` has a price; use it only where first-appearance
+  order is the wanted order. Prefer a sort where a stable order is enough, and
+  `maintain_order=False` written out where order is irrelevant.
+- Test conventions: `testing.md`.
+
+## Input contract
+
+```yaml
+repo: /home/omni/TanaT-Lab/TanaT
+worktree: <printed by agents-kit start>   # the implementer works only here
+branch: task/56-3, from 56-unique-order
+inputs:
+  - main with 56-2 merged
+  - the .unique( calls in src/tanat
+scope:
+  write:
+    - src/tanat/**/*.py                 # only the .unique( call sites
+    - tests/test_polars_rules.py        # add the unique rule
+    - tests/visualization/**            # a determinism test for #26, snapshots only if justified
+  read_only:
+    - pyproject.toml
+    - tests/** (other than the files above)
+checks:
+  - bash scripts/test.sh
+```
+
+## Output contract
+
+### Criteria
+
+- WHEN `tests/test_polars_rules.py` runs THEN a rule fails, naming file and
+  line, on any `<expr>.unique(...)` call in `src/tanat/**/*.py` that has no
+  explicit `maintain_order=` keyword AND is not directly followed by
+  `.sort(` AND is not an argument of `sorted(`. On the finished branch it
+  finds no offender.
+- WHEN a call site's result order reaches a user-visible output (legend,
+  draw order, rows, ids order, a returned list) THEN its order is
+  deterministic (sorted, or `maintain_order=True` where first-appearance
+  order is the meaning); WHEN the order is irrelevant (set, membership,
+  dict build, count) THEN `maintain_order=False` is written out.
+- WHEN `timeline()` is built twice on the same data THEN the legend labels
+  and the draw order are identical, in the same order as the colour map
+  (sorted labels) — a test covers it (closes #26).
+- WHEN `bash scripts/test.sh` runs under polars 1 THEN it passes; any
+  snapshot update is limited to outputs whose order was not deterministic
+  before, and each one is listed and justified in the Result section.
+- WHEN the implementer runs the full suite in the polars 2 venv THEN the
+  Result section reports the totals.
+
+### Artifacts
+
+- the updated `.unique(` call sites in `src/tanat/`
+- the new rule in `tests/test_polars_rules.py`
+- the #26 determinism test under `tests/visualization/`
+
+### Returns
+
+The commit(s) on `task/56-3`, and the Result section with the per-site
+decision table (file:line, choice, why) and the polars 1 / 2 totals.
+
+## Steps (suggested)
+
+1. Add the rule; run it: it lists the offenders.
+2. Decide each site (sort / keep order / irrelevant), smallest change.
+3. #26: timeline labels from the sorted list already used by the colour map.
+4. Polars 1 suite, then the polars 2 venv suite.
+
+## Attempts
+
+> Filled in by the lead-dev, one line per (re)launch: date, outcome,
+> correction given. A relaunch only says "read the task"; the spec stays the
+> whole contract.
+
+## Result
+
+> Filled in by the executor, **always**, even on failure. The task's state is
+> read by `agents-kit status`; there is no `status` to set in this file. Do
+> not delete the contract above.
+
+### Outcome
+
+<what was actually done>
+
+### Artifacts produced
+
+- <path to produced artifacts>
+
+### Opinion / concerns
+
+<honest senior-coder assessment, if any>
+
+### CLARIFICATION NEEDED
+
+<only if blocked: the precise question that must be answered>
