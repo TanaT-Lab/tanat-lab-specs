@@ -9,3 +9,4 @@
 | 63-2 | task | conftest top level import | open |
 | 56-2 | task | duration safe std | open |
 | 56-3 | task | unique order | open |
+| 36-1 | task | store id mismatch | open |
