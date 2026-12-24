@@ -10,3 +10,4 @@
 | 56-2 | task | duration safe std | open |
 | 56-3 | task | unique order | open |
 | 35-1 | task | require polars 2 | open |
+| 38-1 | task | pin tanat utils | open |
