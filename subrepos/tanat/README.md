@@ -11,3 +11,4 @@
 | 56-3 | task | unique order | open |
 | 35-1 | task | require polars 2 | open |
 | 38-1 | task | pin tanat utils | open |
+| 36-1 | task | store id mismatch | open |
