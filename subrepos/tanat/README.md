@@ -10,3 +10,5 @@
 | 56-2 | task | duration safe std | open |
 | 56-3 | task | unique order | open |
 | 35-1 | task | require polars 2 | open |
+| 18-1 | task | static in compute matrix | open |
+| 18-2 | task | static in cross matrix | open |
