@@ -12,3 +12,4 @@
 | 35-1 | task | require polars 2 | open |
 | 38-1 | task | pin tanat utils | open |
 | 36-1 | task | store id mismatch | open |
+| 37-1 | task | quick store cleanup | open |
