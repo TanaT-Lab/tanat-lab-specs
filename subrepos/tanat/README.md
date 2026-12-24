@@ -15,3 +15,4 @@
 | 37-1 | task | quick store cleanup | open |
 | 18-1 | task | static in compute matrix | open |
 | 18-2 | task | static in cross matrix | open |
+| 56-4 | task | std dtype from metadata | open |
