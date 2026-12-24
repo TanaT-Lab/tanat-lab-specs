@@ -46,11 +46,21 @@ and every package gets it through a pinned tag.
   `ci.yml` calls `TanaT-Lab/.github/.github/workflows/<name>.yml@v1`.
 - The workflow inputs and secrets are a public contract: a breaking change
   needs a new major tag (`@v2`).
-- Tags (`v1`, ...) are set by a human, never by an agent.
+- **Versions:** tags are set by a human, never by an agent. Each release has
+  an immutable tag `v1.x.y` and the moving tag `v1`, which always points to
+  the latest `v1.x.y`. Callers pin `@v1`. A breaking change (an input, a
+  secret or a behaviour) starts `v2`. Release commands (here for `v1.0.1`):
+
+  ```bash
+  git tag v1.0.1 && git tag -f v1 v1.0.1 && git push origin v1.0.1 && git push -f origin v1
+  ```
+
+  The first release, at the end of TanaT-Lab/.github#1, is `v1.0.0` and `v1`.
 
 ## Decisions
 
-- 2026-12: one shared CI, pinned to `@v1` (TanaT-Lab/.github#1).
+- 2026-12: one shared CI, pinned to `@v1` (TanaT-Lab/.github#1); releases
+  are `v1.x.y` (immutable) plus the moving tag `v1`; a breaking change is `v2`.
 - 2026-12: the reusable workflows are tested by `selftest.yml` on a fixture
   package in this repo (`tests/fixture-package/`); PyPI and the GitHub
   release are tested in dry run only. No TestPyPI, no sandbox repo for now.

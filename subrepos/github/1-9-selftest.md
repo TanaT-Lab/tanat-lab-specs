@@ -61,6 +61,7 @@ inputs:
   - .github/workflows/{lint,test,publish,release,docs}.yml (read only)
   - tests/fixture-package/ and tests/extract_changelog/ (read only)
   - profile/README.md (read only, the org profile; do not touch)
+  - /home/omni/TanaT-Lab/tanat-lab-specs/subrepos/github/main.md (read only; Interfaces > Versions: the version rule and release commands)
 scope:
   write:
     - .github/workflows/selftest.yml
@@ -105,7 +106,9 @@ checks:
   the permissions the caller grants; then one complete example `ci.yml` of a
   package repo (tests and lint on PRs; publish, release and docs on `v*`
   tags, publish after tests) pinned to `@v1`; then how the self-test works
-  and that `v1` is moved by a human only.
+  and the version rule of `main.md` (Interfaces > Versions): immutable
+  `v1.x.y`, moving `v1` set by a human only, breaking change `v2`, with the
+  release commands as given there.
 - WHEN the tree is listed THEN only `selftest.yml` and `README.md` changed.
 
 ### Artifacts
