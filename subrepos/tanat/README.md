@@ -13,3 +13,5 @@
 | 38-1 | task | pin tanat utils | open |
 | 36-1 | task | store id mismatch | open |
 | 37-1 | task | quick store cleanup | open |
+| 18-1 | task | static in compute matrix | open |
+| 18-2 | task | static in cross matrix | open |
