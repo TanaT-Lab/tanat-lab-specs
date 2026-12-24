@@ -51,8 +51,46 @@ and every package gets it through a pinned tag.
 ## Decisions
 
 - 2026-12: one shared CI, pinned to `@v1` (TanaT-Lab/.github#1).
+- 2026-12: the reusable workflows are tested by `selftest.yml` on a fixture
+  package in this repo (`tests/fixture-package/`); PyPI and the GitHub
+  release are tested in dry run only. No TestPyPI, no sandbox repo for now.
 - 2026-12: lint with ruff (`ruff format` replaces black); the rule set starts
   small (pyflakes-level) and is widened later.
+
+## Workflow conventions
+
+Every reusable workflow of TanaT-Lab/.github#1 follows these rules; task specs
+refer to them as "the conventions".
+
+- **File:** `.github/workflows/<name>.yml`, triggered by `on: workflow_call`
+  only. It starts with a comment block: what it does, each input, and a
+  caller snippet (`uses: TanaT-Lab/.github/.github/workflows/<name>.yml@v1`).
+- **`working-directory`** input (string, default `.`): the package root in the
+  caller repo. Every `run` step runs there (`defaults.run.working-directory`),
+  and every path input is relative to it.
+- **`python-version`** input (string, default `"3.13"`) for single-version
+  jobs.
+- **`ci-ref`** input (string, default `v1`), only in workflows that need a
+  file of this repo (a script, the ruff config): they check out
+  `TanaT-Lab/.github` at `ci-ref` into `.tanat-ci/` and move it at once to
+  `$RUNNER_TEMP/tanat-ci`, so it never lands in the caller's tree (a build or
+  a lint would pick it up). The self-test passes the commit under test.
+- **Install:** `python -m pip install --upgrade pip`, then
+  `pip install ".[<extras>]"` in `working-directory`. No venv, and no call to
+  the caller's `scripts/*.sh` unless the caller passes it as a command input.
+- **Checkout** with `fetch-depth: 0` wherever the package is built or
+  installed: versions come from git tags (hatch-vcs).
+- **Actions** pinned to their major tag, as today (`actions/checkout@v4`,
+  `actions/setup-python@v5`, ...).
+- **Permissions:** `permissions: contents: read` at the top; a job that needs
+  more declares it, and the caller must grant it (GitHub refuses the call
+  otherwise, even when that job is skipped).
+- **Dry run:** a workflow with an outside effect (PyPI upload, GitHub release,
+  Pages deploy) has a boolean input that skips that effect and does
+  everything before it. The self-test always uses it.
+- **Checks** (local, before shipping): `uvx --from actionlint-py actionlint
+  <workflow>` passes; shell scripts pass `uvx --from shellcheck-py shellcheck`.
+  The real run is the self-test on the concept's PR (task 1-9).
 
 ## Code location
 
