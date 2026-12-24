@@ -6,10 +6,10 @@ repo: TanaT            # the code repo this task targets
 issue: 56          # the forge issue N this task is numbered under (N-1, N-2…)
 assignee: implementer
 mr: 56-unique-order                # the concept this task ships into
-depends_on: [56-2] # shipped into the concept first, or [] when none
+depends_on: [56-2, 56-4] # shipped into the concept first, or [] when none
 model: claude-native / claude-haiku-5-5 (fallback opencode-native / deepseek-v4-flash-0731)
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 56-3: unique order
