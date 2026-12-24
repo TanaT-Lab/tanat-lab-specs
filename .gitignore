@@ -22,3 +22,6 @@ logs/
 
 # OS / editor
 .DS_Store
+
+# agents-kit local working files (e.g. the PR body draft mr.md)
+.agents-kit/
