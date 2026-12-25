@@ -76,7 +76,7 @@ regression, clustering) and reusable on new pools.
 
 ## Code location
 
-[TanaT-Lab/TanaT-embs](https://github.com/TanaT-Lab/TanaT-embs) (local
+[TanaT-Lab/tanat-embs](https://github.com/TanaT-Lab/tanat-embs) (local
 sibling: `../TanaT-embs`). Package `tanat_embs` under `src/`
 (`datasets/`, `models/`), tests under `tests/`, notebooks under `notebooks/`,
 packaging with hatchling + hatch-vcs (version from git tags).
