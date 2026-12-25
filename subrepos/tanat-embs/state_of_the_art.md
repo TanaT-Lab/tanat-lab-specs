@@ -5175,11 +5175,11 @@ Facts learned from cards M-04 to M-57:
   or do not speak of it, except M-53 for the shares of states (last state read as
   lasting, or as missing afterwards); the codes prolong the last state (M-53,
   M-54) or shorten the event without a mark (M-56). In TanaT, a state pool built
-  without `end_value` leaves the last end **null**. In `SequenceDataset`, this
-  null becomes a `NaN` in `temporal`, and `fill_value` does not apply to it, since
-  it only covers the features, the static features and the label (code read, and
-  checked by running `SequenceDataset` on a small state pool, 2026-12-25). No
-  error is raised.
+  without `end_value` leaves the last end **null**. Since 2026-12-25,
+  `EntityDataset` and `SequenceDataset` refuse a null end with a `ValueError` at
+  construction, whatever `fill_value` (`torch_datasets.md`, "Null ends of states
+  and intervals"); before, it became a silent `NaN` in `temporal`. An end given
+  through `end_value` is accepted, but nothing marks it as artificial.
 - **Three meanings of zero on a grid**: nothing happens, no longer observed,
   padding. M-44, M-52 and M-54 do not separate them. A 0/1 series "observed" next
   to the others would (ours).
@@ -5250,8 +5250,9 @@ Facts learned from cards M-04 to M-57:
 12. **State or interval in progress at the end** (new, section 6). No paper read
     gives a rule for the vectors. Which one should be the default for tanat-embs:
     refuse, cut at a given end of observation, or cut and add a mark "in
-    progress"? The present behaviour, a `NaN` in `temporal` without an error,
-    should not stay in any case.
+    progress"? As a first step, the datasets now refuse a null end with an error
+    (2026-12-25), instead of a silent `NaN` in `temporal`. This does not settle the
+    question.
 13. **Methods fitted without gradient** (new, section 6). A8 is kept as a baseline
     family. Should the baselines that need a fit (M-47 with subsequences, M-48,
     M-51, M-53, M-54) be offered in the library, or only used in comparisons?
@@ -5382,7 +5383,8 @@ take their targets from the sequence.
 
 - `max_len` keeps the first entities; M-07, M-12, M-15, M-29, M-32, M-42 and M-56
   keep the most recent ones.
-- The end of a state in progress becomes a silent `NaN` (section 6).
+- A state in progress cannot be told from an ended one: a null end is refused, and
+  an end given through `end_value` carries no mark (section 6).
 - An empty sequence and an absent one give the same zeros (section 6).
 - The gap since the previous entity is not available to an entity encoder; M-05,
   M-21, M-40 and M-49 use it as an input, and it can be prepared as a feature.
