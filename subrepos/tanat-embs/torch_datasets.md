@@ -354,6 +354,16 @@ Note: a `float32` Unix timestamp has a resolution of about 2 minutes for current
 
 The check (and replacement) applies to entity features, static features and labels. It does **not** apply to padding positions added by `SequenceDataset`: those are always zero-filled regardless of `fill_value`.
 
+### Null ends of states and intervals
+
+Every state or interval must have an end. If an end is null (or a float `NaN`), both datasets raise a `ValueError` **at construction**. The message gives the end column, the number of null ends and the IDs of the sequences concerned (the first 5), and suggests `end_value`.
+
+- The usual cause is a state pool built without `end_value`: TanaT then leaves the last end of each sequence null. Set it with `StateSequencePool.builder(end_value=...)` or `EventSequencePool.as_state(end_value=...)`. For ends read from a column (interval pools, or state pools with an `end_column`), fill the column in the source data.
+- `fill_value` does not apply to ends: the error is raised whatever its value.
+- The whole pool is checked, including entities that `max_len` would truncate.
+
+This is a first step: a richer policy for states or intervals in progress is still open (see [Open Questions](#open-questions)).
+
 ### Index stability
 
 The flat index (for `EntityDataset`) and the sequence-ID order (for `SequenceDataset`) are fixed at construction. Masks or other pool changes after construction are not reflected.
@@ -491,3 +501,4 @@ restored = dec(encoded_test)
 ## Open Questions
 
 1. **Multi-pool / TrajectoryPool**: out of scope for now; only a single `SequencePool` is supported. A future `TrajectoryDataset` could wrap a `TrajectoryPool`.
+2. **State or interval in progress at the end**: the datasets currently refuse null ends (see [Null ends of states and intervals](#null-ends-of-states-and-intervals)). Whether to offer another policy (cut at a given end of observation, with or without an "in progress" mark) is not decided: see point 12 of section 7 in `state_of_the_art.md`.
