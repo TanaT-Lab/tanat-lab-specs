@@ -6,7 +6,7 @@ repo: TanaT            # the code repo this task targets
 issue: 56          # the forge issue N this task is numbered under (N-1, N-2…)
 assignee: implementer
 mr: 56-unique-order                # the concept this task ships into
-depends_on: [56-2, 56-4] # shipped into the concept first, or [] when none
+depends_on: [] # shipped into the concept first, or [] when none
 model: claude-native / claude-haiku-5-5 (fallback opencode-native / deepseek-v4-flash-0731)
 created: 2026-12-23
 updated: 2026-12-26
@@ -43,8 +43,10 @@ explicitly irrelevant), so no result depends on polars' unspecified order.
 - No AST rule (maintainer decision 2026-12-26, same as 56-4, which deleted
   `tests/test_polars_rules.py`): do not recreate that file or add any
   source-scanning test. The per-site table in the Result is the check.
-- Start after PR #66 (concept `56-duration-safe-std`: 56-2, 56-4, 56-5,
-  56-6) is merged into main.
+- Builds on main `ce74be1` (concept `56-duration-safe-std`: 56-2, 56-4,
+  56-5, 56-6, squash-merged by hand; PR #66). That concept is another MR,
+  so it is not a `depends_on` here: `56-unique-order` branches from main,
+  which already has it.
 - Cost: `maintain_order=True` has a price; use it only where first-appearance
   order is the wanted order. Prefer a sort where a stable order is enough, and
   `maintain_order=False` written out where order is irrelevant.
@@ -57,7 +59,7 @@ repo: /home/omni/TanaT-Lab/TanaT
 worktree: <printed by agents-kit start>   # the implementer works only here
 branch: task/56-3, from 56-unique-order
 inputs:
-  - main with PR #66 merged
+  - main at or after ce74be1 (PR #66 content)
   - the .unique( calls in src/tanat
 scope:
   write:
