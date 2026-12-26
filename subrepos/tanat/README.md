@@ -16,3 +16,4 @@
 | 18-1 | task | static in compute matrix | open |
 | 18-2 | task | static in cross matrix | open |
 | 56-4 | task | std dtype from metadata | open |
+| 18-3 | task | realignment test | open |
