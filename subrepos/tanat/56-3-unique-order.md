@@ -9,7 +9,7 @@ mr: 56-unique-order                # the concept this task ships into
 depends_on: [56-2, 56-4] # shipped into the concept first, or [] when none
 model: claude-native / claude-haiku-5-5 (fallback opencode-native / deepseek-v4-flash-0731)
 created: 2026-12-23
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 # 56-3: unique order
@@ -27,8 +27,7 @@ updated: 2026-12-24
 ## Goal
 
 Every `.unique()` in `src/tanat` states its order (kept, sorted, or
-explicitly irrelevant), so no result depends on polars' unspecified order, and
-a test rule enforces it.
+explicitly irrelevant), so no result depends on polars' unspecified order.
 
 ## Context
 
@@ -41,10 +40,11 @@ a test rule enforces it.
 - About 25 `.unique(` calls in `src/` (`grep -rn "\.unique(" src/`): many are
   already sorted right after (`.unique().sort(...)`, `sorted(... .unique() ...)`)
   or only feed a set / membership / a dict; the others need a decision.
-- Depends on 56-2: it creates `tests/test_polars_rules.py` (one file, one
-  rule per polars pitfall, a shared `src/` walker). This task adds one rule
-  there. 56-2 ships in its own MR: start this task after PR of
-  `56-duration-safe-std` is merged into main.
+- No AST rule (maintainer decision 2026-12-26, same as 56-4, which deleted
+  `tests/test_polars_rules.py`): do not recreate that file or add any
+  source-scanning test. The per-site table in the Result is the check.
+- Start after PR #66 (concept `56-duration-safe-std`: 56-2, 56-4, 56-5,
+  56-6) is merged into main.
 - Cost: `maintain_order=True` has a price; use it only where first-appearance
   order is the wanted order. Prefer a sort where a stable order is enough, and
   `maintain_order=False` written out where order is irrelevant.
@@ -57,12 +57,11 @@ repo: /home/omni/TanaT-Lab/TanaT
 worktree: <printed by agents-kit start>   # the implementer works only here
 branch: task/56-3, from 56-unique-order
 inputs:
-  - main with 56-2 merged
+  - main with PR #66 merged
   - the .unique( calls in src/tanat
 scope:
   write:
     - src/tanat/**/*.py                 # only the .unique( call sites
-    - tests/test_polars_rules.py        # add the unique rule
     - tests/visualization/**            # a determinism test for #26, snapshots only if justified
   read_only:
     - pyproject.toml
@@ -75,11 +74,12 @@ checks:
 
 ### Criteria
 
-- WHEN `tests/test_polars_rules.py` runs THEN a rule fails, naming file and
-  line, on any `<expr>.unique(...)` call in `src/tanat/**/*.py` that has no
-  explicit `maintain_order=` keyword AND is not directly followed by
-  `.sort(` AND is not an argument of `sorted(`. On the finished branch it
-  finds no offender.
+- WHEN `grep -rn "\.unique(" src/tanat` runs on the finished branch THEN
+  every hit either has an explicit `maintain_order=` keyword, or is directly
+  followed by `.sort(`, or is an argument of `sorted(`; each hit appears in
+  the Result's per-site table.
+- WHEN the diff is read THEN no file under `tests/` scans the source code
+  (no AST or grep rule), and `tests/test_polars_rules.py` does not exist.
 - WHEN a call site's result order reaches a user-visible output (legend,
   draw order, rows, ids order, a returned list) THEN its order is
   deterministic (sorted, or `maintain_order=True` where first-appearance
@@ -97,7 +97,6 @@ checks:
 ### Artifacts
 
 - the updated `.unique(` call sites in `src/tanat/`
-- the new rule in `tests/test_polars_rules.py`
 - the #26 determinism test under `tests/visualization/`
 
 ### Returns
@@ -107,7 +106,7 @@ decision table (file:line, choice, why) and the polars 1 / 2 totals.
 
 ## Steps (suggested)
 
-1. Add the rule; run it: it lists the offenders.
+1. `grep -rn "\.unique(" src/tanat`: list the sites.
 2. Decide each site (sort / keep order / irrelevant), smallest change.
 3. #26: timeline labels from the sorted list already used by the colour map.
 4. Polars 1 suite, then the polars 2 venv suite.
