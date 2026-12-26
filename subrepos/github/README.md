@@ -9,3 +9,4 @@
 | 1-7 | task | docs workflow | open |
 | 1-8 | task | org issue templates | open |
 | 1-9 | task | selftest | open |
+| 3-1 | task | coverage fix | open |

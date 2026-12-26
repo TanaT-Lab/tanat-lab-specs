@@ -5,7 +5,7 @@ status: active           # draft | active | completed | archived
 version: 0.1.0
 owner: TanaT-Lab
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-26
 tags: [ci, github-actions, org-defaults]
 ---
 
@@ -86,7 +86,9 @@ refer to them as "the conventions".
   `$RUNNER_TEMP/tanat-ci`, so it never lands in the caller's tree (a build or
   a lint would pick it up). The self-test passes the commit under test.
 - **Install:** `python -m pip install --upgrade pip`, then
-  `pip install ".[<extras>]"` in `working-directory`. No venv, and no call to
+  `pip install ".[<extras>]"` in `working-directory`; the test workflow
+  installs editable (`pip install -e`), so coverage measures `src/` layouts
+  (issue #3). No venv, and no call to
   the caller's `scripts/*.sh` unless the caller passes it as a command input.
 - **Checkout** with `fetch-depth: 0` wherever the package is built or
   installed: versions come from git tags (hatch-vcs).
