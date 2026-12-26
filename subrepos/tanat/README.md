@@ -18,3 +18,4 @@
 | 56-4 | task | std dtype from metadata | open |
 | 18-3 | task | realignment test | open |
 | 56-5 | task | describe exprs cleanup | open |
+| 56-6 | task | date pools fixture | open |
