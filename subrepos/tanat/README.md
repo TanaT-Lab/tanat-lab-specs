@@ -21,3 +21,4 @@
 | 56-6 | task | date pools fixture | open |
 | 37-2 | task | store owned cleanup | open |
 | 37-3 | task | readable shortcuts | open |
+| 35-2 | task | drop python 3 10 | open |
