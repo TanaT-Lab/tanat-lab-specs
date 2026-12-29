@@ -22,3 +22,5 @@
 | 37-2 | task | store owned cleanup | open |
 | 37-3 | task | readable shortcuts | open |
 | 35-2 | task | drop python 3 10 | open |
+| 65-1 | task | ruff format and lint | open |
+| 65-2 | task | shared ci workflows | open |
